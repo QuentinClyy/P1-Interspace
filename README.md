@@ -1,6 +1,6 @@
-# verdigris.nvim
+# P1 Interspace
 
-A deep blue-green colorscheme for Neovim, with a matching tmux status line.
+A deep blue-green colorscheme for Neovim, tmux and WezTerm.
 
 ## Installation
 
@@ -8,13 +8,13 @@ Using lazy.nvim:
 
 ```lua
 return {
-  "QuentinClyy/verdigris.nvim",
+  "QuentinClyy/P1-Interspace",
   lazy = false,
   priority = 1000,
   opts = {},
   config = function(_, opts)
-    require("verdigris").setup(opts)
-    vim.cmd.colorscheme("verdigris")
+    require("p1interspace").setup(opts)
+    vim.cmd.colorscheme("p1interspace")
   end,
 }
 ```
@@ -24,7 +24,7 @@ return {
 Defaults:
 
 ```lua
-require("verdigris").setup({
+require("p1interspace").setup({
   transparent = false,
   popup_blend = 15,
   integrations = {
@@ -35,6 +35,9 @@ require("verdigris").setup({
     blink = true,
     noice = true,
     treesitter = true,
+    snacks = true,
+    fzf_lua = true,
+    nvim_tree = true,
   },
 })
 ```
@@ -46,7 +49,20 @@ require("verdigris").setup({
 ## tmux
 
 ```
-source-file ~/.config/tmux/verdigris.conf
+source-file ~/.config/tmux/p1interspace.conf
 ```
 
-For a transparent background, replace `bg=#0c1917` with `bg=default` in `verdigris.conf`.
+For a transparent background, replace `bg=#0c1917` with `bg=default` in `p1interspace.conf`.
+
+## WezTerm
+
+```lua
+local p1interspace = wezterm.plugin.require("https://github.com/QuentinClyy/P1-Interspace")
+p1interspace.apply_to_config(config)
+```
+
+Or copy `extras/wezterm/p1interspace.toml` to `~/.config/wezterm/colors/` and set:
+
+```lua
+config.color_scheme = "P1 Interspace"
+```
