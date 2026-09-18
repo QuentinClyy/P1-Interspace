@@ -52,6 +52,8 @@ require("p1interspace").setup({
 source-file ~/.config/tmux/p1interspace.conf
 ```
 
+Also styles tmux popups and the [tpack](https://github.com/tmuxpack/tpack) UI.
+
 For a transparent background, replace `bg=#0c1917` with `bg=default` in `p1interspace.conf`.
 
 ## WezTerm
